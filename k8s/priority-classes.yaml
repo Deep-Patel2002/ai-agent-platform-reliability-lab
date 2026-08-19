@@ -1,0 +1,23 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: agent-critical
+value: 100000
+globalDefault: false
+description: Critical interactive agent workloads.
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: agent-standard
+value: 50000
+globalDefault: false
+description: Standard agent workloads.
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: agent-batch
+value: 10000
+globalDefault: false
+description: Deferrable batch workloads.
